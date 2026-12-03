@@ -11,7 +11,7 @@ def make_payload(
     attack_complexity="HIGH",
     status="Analyzed",
 ):
-    """Створює тестову відповідь NVD."""
+    
     return {
         "vulnerabilities": [
             {

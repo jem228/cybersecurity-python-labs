@@ -6,7 +6,7 @@ CVE_ID = "CVE-2099-10001"
 
 
 def make_payload():
-    """Створює тестову відповідь NVD."""
+
     return {
         "vulnerabilities": [
             {
@@ -40,7 +40,7 @@ def make_payload():
 
 
 def test_main_with_local_json(tmp_path, monkeypatch, capsys):
-    """Перевіряє запуск із локальним JSON без HTTP-запиту."""
+
     json_file = tmp_path / "sample.json"
     json_file.write_text(
         json.dumps(make_payload()),
@@ -70,7 +70,7 @@ def test_main_with_local_json(tmp_path, monkeypatch, capsys):
 
 
 def test_main_with_missing_file(tmp_path, capsys):
-    """Перевіряє обробку відсутнього JSON-файлу."""
+
     missing_file = tmp_path / "missing.json"
 
     result = main_module.main(["--cve", CVE_ID, "--input", str(missing_file)])
@@ -82,7 +82,7 @@ def test_main_with_missing_file(tmp_path, capsys):
 
 
 def test_main_with_invalid_json(tmp_path, capsys):
-    """Перевіряє обробку некоректного JSON."""
+
     json_file = tmp_path / "invalid.json"
     json_file.write_text("{invalid json}", encoding="utf-8")
 
